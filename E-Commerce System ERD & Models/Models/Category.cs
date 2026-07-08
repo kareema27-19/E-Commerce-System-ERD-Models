@@ -16,12 +16,16 @@ namespace E_Commerce_System_ERD___Models.Models
 
         [Required]
         [MaxLength(100)]
-        public string categoryName { get; set; }// system generated
+        public string categoryName { get; set; }// user input
 
         [MaxLength(500)]
-        public string description { get; set; }// system generated
+        public string description { get; set; }// user input
 
         [MaxLength(300)]
-        public string imageUrl { get; set; }// copied
+        public string imageUrl { get; set; }// user input
+
+        //Relationship — one Category has many Products
+        public List<Product> Products { get; set; }
     }
+
 }

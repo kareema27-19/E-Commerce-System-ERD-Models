@@ -15,10 +15,15 @@ namespace E_Commerce_System_ERD___Models.Models
         public int reviewId { get; set; }// system generated
 
         [ForeignKey("user")]
+        [Required]
         public int userId { get; set; }// copied
 
+        public User user { get; set; }
+
+        [Required] 
         [ForeignKey("product")]
         public int productId { get; set; }// copied
+        public Product product { get; set; }
 
         [Required]
         [Range(1,5)]
@@ -27,6 +32,8 @@ namespace E_Commerce_System_ERD___Models.Models
         [Required]
         public DateTime reviewDate { get; set; }// user input
 
+        [MaxLength(1000)]
+        public string comment { get; set; }
 
 
 

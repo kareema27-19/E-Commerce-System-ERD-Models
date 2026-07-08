@@ -39,5 +39,15 @@ namespace E_Commerce_System_ERD___Models.Models
 
         public bool isActive { get; set; }// defualt value
 
+
+        ////////////////////////////////////////////////////
+
+        //Realationship - one User places many Orders
+
+        public List<Order> Orders { get; set; }
+
+        //Realationship -  one User writes many Reviews
+
+        public List<Review> Reviews { get; set; }
     }
 }

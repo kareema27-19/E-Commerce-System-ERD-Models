@@ -12,34 +12,35 @@ namespace E_Commerce_System_ERD___Models.Models
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public int orderId { get; set; }// copied
-
-        [ForeignKey("user")]
-        public int userId { get; set ; }// copied
+        public int OrderId { get; set; }
 
         [Required]
-        public DateTime orderDate { get; set;}// system generated
+        [ForeignKey("User")]
+        public int UserId { get; set; } // copied
+        public virtual User user { get; set; }
 
         [Required]
-        [Range(0,99999)]
-        public decimal totalAmount { get; set;}// calculated
+        public DateTime orderDate { get; set; } // system generated
+
+        [Required]
+        [Range(0, double.MaxValue)]
+        [Column(TypeName = "decimal(10,2)")]
+        public decimal totalAmount { get; set; } // calculated
 
         [Required]
         [MaxLength(30)]
-        public bool status { get; set; }// defualt value
+        public string Status { get; set; } = "Pending";// defualt value
 
         [Required]
         [MaxLength(300)]
-        public string shippingAddress { get; set; }// user input
+        public string ShippingAddress { get; set; } // user input
 
         [Required]
         [MaxLength(50)]
-        public string paymentMethod { get; set; }// from list
+        public string PaymentMethod { get; set; } // from list
 
+        // Relationship -  one Order has many OrderItems (bridge table)
 
-
-
-
-
+        public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
     }
 }
